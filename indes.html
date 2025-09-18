@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>피시방 이벤트</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .coupon {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>피시방 이벤트에 참여해 주셔서 감사합니다!</h1>
+    <p>아래 버튼을 눌러 랜덤 쿠폰을 확인하세요!</p>
+
+    <button onclick="showCoupon()">쿠폰 받기</button>
+
+    <div id="coupon" class="coupon" style="display:none;">
+        <!-- 랜덤 쿠폰 내용이 여기에 들어갈 것입니다 -->
+    </div>
+
+    <script>
+        function showCoupon() {
+            // 랜덤 쿠폰 리스트
+            const coupons = [
+                '서비스 시간 1시간',
+                '음료 한 잔 서비스'
+            ];
+
+            // 랜덤으로 쿠폰을 선택
+            const randomCoupon = coupons[Math.floor(Math.random() * coupons.length)];
+
+            // 쿠폰을 페이지에 표시
+            const couponElement = document.getElementById('coupon');
+            couponElement.style.display = 'block';  // 쿠폰 영역을 보이게 함
+            couponElement.innerHTML = randomCoupon;  // 쿠폰 내용 추가
+        }
+    </script>
+</body>
+</html>
